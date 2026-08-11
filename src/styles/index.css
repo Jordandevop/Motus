@@ -652,8 +652,9 @@ body {
 
   .key {
     max-width: 100%;
-    padding: 8px 8px;
+    padding: 12px 10px;
     min-width: 0;
+    font-size: 0.9rem;
   }
 
   .key-wide {
@@ -716,15 +717,16 @@ body {
   }
 
   .key {
-    padding: 7px 6px;
-    font-size: 0.65rem;
-    min-width: 28px;
-    max-width: 28px;
+    padding: 11px 6px;
+    font-size: 0.85rem;
+    min-width: 30px;
+    max-width: 36px;
   }
 
   .key-wide {
     min-width: auto;
-    padding: 7px 8px;
+    padding: 11px 8px;
+    font-size: 0.75rem;
   }
 
   .button-group {
@@ -830,8 +832,9 @@ body {
   }
 
   .key {
-    font-size: 0.55rem;
-    padding: 6px 5px;
+    font-size: 0.75rem;
+    padding: 10px 5px;
+    min-width: 26px;
   }
 
   .message-notification {

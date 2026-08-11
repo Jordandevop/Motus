@@ -4,7 +4,7 @@ import { Stats } from './components/Stats';
 import { GameBoard } from './components/GameBoard';
 import { Keyboard } from './components/Keyboard';
 import { Modal } from './components/Modal';
-import { getRandomWord, getRandomWordSync, LOCAL_WORDS } from './data/words';
+import { getWordByLength, getWordByLengthSync } from './data/words';
 
 export default function App() {
   const [word, setWord] = useState('');
@@ -29,19 +29,11 @@ export default function App() {
     // Stats are already loaded via useState initialization
   }, []);
 
-  const getWordWithLength = (length) => {
-    // Filtre les mots selon le nombre de lettres demandé
-    const filteredWords = LOCAL_WORDS.filter(word => word.length === length);
-    if (filteredWords.length > 0) {
-      return filteredWords[Math.floor(Math.random() * filteredWords.length)];
-    }
-    return getRandomWordSync(); // Fallback
-  };
-
   const initializeGame = async () => {
-    // Utiliser un mot synchrone immédiatement pour pas de délai
-    let newWord = selectedLetterCount ? getWordWithLength(selectedLetterCount) : getRandomWordSync();
-    setWord(newWord);
+    const length = selectedLetterCount || 5;
+
+    // Mot synchrone immédiat pour ne pas laisser un écran vide pendant l'appel API
+    setWord(getWordByLengthSync(length));
     setGuesses([]);
     setCurrentGuess('');
     setGameOver(false);
@@ -51,10 +43,10 @@ export default function App() {
     setMessage('');
     setGameStarted(true);
 
-    // Essayer de charger un mot depuis l'API en arrière-plan
+    // Charge un mot de la bonne longueur depuis l'API en arrière-plan
     try {
-      const apiWord = await getRandomWord();
-      if (apiWord && apiWord !== newWord) {
+      const apiWord = await getWordByLength(length);
+      if (apiWord) {
         setWord(apiWord);
       }
     } catch (error) {

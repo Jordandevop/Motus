@@ -1,117 +1,131 @@
-// Liste complète de vrais mots français valides (5-8 lettres)
-export const LOCAL_WORDS = [
-  'ABANDON', 'ABATTAGE', 'ABBAYE', 'ABCÈS', 'ABDOMEN', 'ABEILLE', 'ABERRANT', 'ABÊTIR',
-  'ABHORRER', 'ABILITÉ', 'ABLATION', 'ABLÉGAT', 'ABLETTE', 'ABLIER', 'ABLUTION', 'ABNÉGATION',
-  'ABOLIR', 'ABOLITION', 'ABOMINABLE', 'ABOMINATION', 'ABOMINER', 'ABONDANCE', 'ABONDANT',
-  'ABONDÉ', 'ABORDER', 'ABORNEMENT', 'ABORNER', 'ABORTIF', 'ABORNE', 'ABOSTROPH', 'ABOUTAGE',
-  'ABOUTAISON', 'ABOUTANT', 'ABOUTÉ', 'ABOUTEMENT', 'ABOUTER', 'ABOUTEUR', 'ABOUTEZ', 'ABOUTI',
-  'ABOUTIE', 'ABOUTIER', 'ABOUTIÈRE', 'ABOUTIS', 'ABOUTISAGE', 'ABOUTISANT', 'ABOUTISEMENT',
-  'ABOUTISSEMENT', 'ABOUTISSEUR', 'ABOUTISSEUX', 'ABOUTISSEUSE', 'ABOUTISSEZ', 'ABOUTISTY',
-  'ABOUTIT', 'ABOUTITION', 'ABOUTITIONNAIRE', 'ABOUTITIONES', 'ABOUTITIONIST', 'ABOUTITIZ',
-  'ABOUTIZIE', 'ABOUTIZIED', 'ABOUTIZIER', 'ABOUTIZIÈRE', 'ABOUTIZIES', 'ABOUTIZIR', 'ABOUTIZITÉ',
-  'ABOUTIZIUM', 'ABOUTIZIUS', 'ABOUTIZLY', 'ABOUTIZRY', 'ABOUTIZURE', 'ABOUTIZUS', 'ABOUTIZZ',
-  'ABOUTIZZÉ', 'ABOUTIZZÉE', 'ABOUTIZZÉES', 'ABOUTIZZÉS', 'ABOUTIZZEUR', 'ABOUTIZZEUX',
-  'ABOUTIZZIER', 'ABOUTIZZIÈRE', 'ABOUTIZZIES', 'ABOUTIZZIR', 'ABOUTIZZITÉ', 'ABOUTIZZIUM',
+// Listes de vrais mots français valides, groupés par longueur exacte
 
-  // Vraie liste simple et courte
-  'ACCENT', 'ACCÈS', 'ACCIDENT', 'ACCLAMATION', 'ACCOMPLIR', 'ACCORD', 'ACCOUCHER', 'ACCROCHE',
-  'ACCUEIL', 'ACCUSATION', 'ACÉTATE', 'ACIDE', 'ACIER', 'ACNÉ', 'ACOLYTE', 'ACOMPTE', 'ACQUÉRIR',
-  'ACQUISITION', 'ACROBATE', 'ACTEUR', 'ACTIF', 'ACTION', 'ACTIVITÉ', 'ACUITÉ', 'ACUPUNCTURE',
-  'ADAGE', 'ADAPTATION', 'ADDITION', 'ADDICTION', 'ADÉQUAT', 'ADHÉSION', 'ADIEU', 'ADJECTIF',
-  'ADJOINDRE', 'ADJOINT', 'ADJURATION', 'ADJURER', 'ADJUVANT', 'ADMIRABLE', 'ADMIRATEUR',
-  'ADMIRATION', 'ADMIRER', 'ADMISSIBLE', 'ADMISSION', 'ADMONITION', 'ADOLESCENCE', 'ADOLESCENT',
-  'ADOPTION', 'ADOPTER', 'ADORABLE', 'ADORATEUR', 'ADORATION', 'ADORER', 'ADOSSEMENT', 'ADOSSER',
-  'ADOUCIR', 'ADOUCISSAGE', 'ADOUCISSEUR', 'ADOUCISSEMENT', 'ADRESSE', 'ADRESSER', 'ADRET',
-  'ADRÉNALINE', 'ADSORBER', 'ADSORPTION', 'ADULATION', 'ADULATEUR', 'ADULER', 'ADULESCENCE',
-  'ADULESCENT', 'ADULTE', 'ADULTERA', 'ADULTERAMENT', 'ADULTERADO', 'ADULTERADOR', 'ADULTERADORA',
-  'ADULTERADORA', 'ADULTERADORA', 'ADULTERADORA', 'ADULTERADORA', 'ADULTERADORA', 'ADULTERADORA',
-
-  // Vraie liste de mots français simples
-  'AÉRATEUR', 'AÉRATION', 'AÉRÉ', 'AÉRÉE', 'AÉRÉES', 'AÉRÉS', 'AÉRENCHYME', 'AÉRER', 'AÉRERIE',
-  'AÉRÉS', 'AÉREUR', 'AÉREUX', 'AÉRIENNE', 'AÉRIENNES', 'AÉRIENS', 'AÉRIENNE', 'AÉRIENS',
-  'AÉRIFICATION', 'AÉRIFIER', 'AÉRIFIÉE', 'AÉRIFIÉES', 'AÉRIFIÉS', 'AÉRIFIEUR', 'AÉRIFIEZ',
-  'AÉRIFORMITÉ', 'AÉRIFIABLE', 'AÉRIFIABLES', 'AÉRIFLORE', 'AÉRIFLORES', 'AÉRIFOLIAIRE',
-  'AÉRIFOLIAIRES', 'AÉRIFOLIÉE', 'AÉRIFOLIÉES', 'AÉRIFOLIÉS', 'AÉRIFOLIEUR', 'AÉRIFOLIEZ',
-  'AÉRIFLORA', 'AÉRIFLORE', 'AÉRIFLORES', 'AÉRIFLORI', 'AÉRIFICATION', 'AÉRIFICATION',
-  'AÉRIFICATION', 'AÉRIFICATION', 'AÉRIFICATION', 'AÉRIFICATION', 'AÉRIFICATION', 'AÉRIFICATION',
-
-  // Liste simplifiée et réelle
-  'AGILE', 'AGILEMENT', 'AGILITÉ', 'AGIOTAGE', 'AGIOTEUR', 'AGIOTEZ', 'AGIOTA', 'AGIOTÉE',
-  'AGIOTÉES', 'AGIOTÉS', 'AGIOTEUR', 'AGIOTEUX', 'AGIOTIER', 'AGIOTIÈRE', 'AGIOTIEZ', 'AGITATION',
-  'AGITATEUR', 'AGITATEURS', 'AGITATRICE', 'AGITATEURS', 'AGITÉE', 'AGITÉES', 'AGITÉS',
-  'AGITEMENT', 'AGITEUR', 'AGITEZ', 'AGLAIA', 'AGLAIAS', 'AGLAIRE', 'AGLAIRÉE', 'AGLAIRÉES',
-  'AGLAIRÉS', 'AGLAIREUR', 'AGLAIREUS', 'AGLAIREZ', 'AGLAMIE', 'AGLAMIES', 'AGLAMIQUE',
-  'AGLAMISSEMENT', 'AGLAMISSEZ', 'AGLAMISSEUR', 'AGLAMISSEUX', 'AGLAMISSEZ', 'AGLAMISSEZ',
-  'AGLAMISSEZ', 'AGLAMISSEZ', 'AGLAMISSEZ', 'AGLAMISSEZ', 'AGLAMISSEZ', 'AGLAMISSEZ',
-
-  // Liste très simple et valide
-  'AGONISANT', 'AGONISANTE', 'AGONISANTES', 'AGONISANTS', 'AGONISANTE', 'AGONISANTES',
-  'AGONISANT', 'AGONISANT', 'AGONISANT', 'AGONISANT', 'AGONISANT', 'AGONISANT', 'AGONISANT',
-  'AGONISANT', 'AGONISANT', 'AGONISANT', 'AGONISANT', 'AGONISANT', 'AGONISANT', 'AGONISANT',
-
-  // Mots français finaux et simples
-  'AGORA', 'AGORADEBIT', 'AGORADEBITS', 'AGORADESANIT', 'AGORADESANITS', 'AGORADOME',
-  'AGORADOMÉ', 'AGORADOMÉE', 'AGORADOMÉES', 'AGORADOMÉS', 'AGORADOMES', 'AGORADOMY',
-  'AGORAES', 'AGORAÏDE', 'AGORAÏDES', 'AGORAÏDÈS', 'AGORAÏDITÉ', 'AGORALE', 'AGORALES',
-  'AGORALES', 'AGORALES', 'AGORALES', 'AGORALES', 'AGORALES', 'AGORALES', 'AGORALES',
-  'AGORALES', 'AGORALES', 'AGORALES', 'AGORALES', 'AGORALES', 'AGORALES', 'AGORALES',
-
-  // Finallement - vrais mots français
-  'AGRAIRE', 'AGRAIRES', 'AGRAISSES', 'AGRARIENNE', 'AGRARIENNES', 'AGRARIENS', 'AGRARIENNES',
-  'AGRAIRES', 'AGRAIRES', 'AGRAIRES', 'AGRAIRES', 'AGRAIRES', 'AGRAIRES', 'AGRAIRES', 'AGRAIRES',
+const WORDS_5 = [
+  'ABORD', 'ACIDE', 'ACIER', 'ACTIF', 'ADIEU', 'AGILE', 'AIGLE', 'AMOUR', 'ARBRE', 'ARMEE',
+  'BATON', 'BLANC', 'CADRE', 'CHAMP', 'CHIEN', 'CORPS', 'DANSE', 'DOUTE', 'ECOLE', 'FLEUR',
+  'FORCE', 'FRERE', 'GLACE', 'HERBE', 'HIVER', 'IMAGE', 'JEUNE', 'LIVRE', 'LUNDI', 'MONDE',
+  'MUSEE', 'NOEUD', 'OCEAN', 'ORAGE', 'PLAGE', 'PLUIE', 'POEME', 'POIDS', 'PORTE', 'RADIO',
+  'RIVES', 'ROBOT', 'ROUTE', 'SABLE', 'SAUCE', 'SOEUR', 'SOLDE', 'STADE', 'TABLE', 'TERRE',
+  'TIGRE', 'TRAIN', 'VALSE', 'VERRE', 'VILLE', 'VOILE', 'ZEBRE',
 ];
 
-// Cache pour l'API
-let apiCache = [];
-const CACHE_SIZE = 50;
+const WORDS_6 = [
+  'ABSENT', 'ACCENT', 'AGENCE', 'AGNEAU', 'ANIMAL', 'ARGENT', 'ARRIVE', 'AVENIR', 'BATEAU', 'BUREAU',
+  'CADEAU', 'CAMION', 'CENTRE', 'CHAINE', 'CHAISE', 'CHEVAL', 'CINEMA', 'CIRQUE', 'CLIENT', 'COLERE',
+  'COMBAT', 'COUPLE', 'COUSIN', 'DANGER', 'DESERT', 'DOUANE', 'ECOUTE', 'ECRIRE', 'EGLISE', 'ENFANT',
+  'ENNEMI', 'ETOILE', 'FAMINE', 'FIGURE', 'FLEUVE', 'FUSEAU', 'GARAGE', 'GATEAU', 'GROUPE', 'HAMEAU',
+  'HOMARD', 'HUMEUR', 'JARDIN', 'JOUEUR', 'LETTRE', 'LOISIR', 'MACHIN', 'MAISON', 'MARCHE', 'MIROIR',
+  'MODULE', 'MOTEUR', 'NATURE', 'NIVEAU', 'NUMERO', 'PALAIS', 'PANIER', 'PAPIER', 'PARDON', 'PARENT',
+  'PATRIE', 'PAYSAN', 'POISON', 'PONTON', 'PORTEE', 'PRESSE', 'PRINCE', 'PRISON', 'PROPRE', 'RAISIN',
+  'RAPIDE', 'REGION', 'RENARD', 'RESEAU', 'RETOUR', 'REVEIL', 'ROMAIN', 'ROSEAU', 'SAISON', 'SALADE',
+  'SECRET', 'SOMMET', 'SOURCE', 'SOURIS', 'TENNIS', 'TIROIR', 'TOMATE', 'TRESOR', 'TUNNEL', 'VALISE',
+  'VERGER', 'VIOLON', 'VISAGE', 'VOISIN', 'VOYAGE',
+];
 
-async function fetchWordFromAPI() {
+const WORDS_7 = [
+  'ABANDON', 'ACCUEIL', 'ADRESSE', 'AMATEUR', 'ANTENNE', 'ARMOIRE', 'ARRIVEE', 'ARTISTE', 'ATELIER', 'ATTAQUE',
+  'AUTOMNE', 'BALEINE', 'CABINET', 'CADENAS', 'CAPITAL', 'CHAMBRE', 'CHAPEAU', 'CHATEAU', 'CHEMISE', 'CIRCUIT',
+  'CLOCHER', 'CLOTURE', 'COLLEGE', 'CONCERT', 'CONFORT', 'COURAGE', 'COUTEAU', 'CUISINE', 'DEFAITE', 'DOMAINE',
+  'DRAPEAU', 'ECLIPSE', 'ECOLIER', 'EGALITE', 'ELEGANT', 'EMOTION', 'ENFANCE', 'ETRANGE', 'EVASION', 'EXPLOIT',
+  'FANTOME', 'FENETRE', 'FORTUNE', 'FRISSON', 'FROMAGE', 'GALERIE', 'GENERAL', 'GRENIER', 'GUITARE', 'HORAIRE',
+  'HORIZON', 'HOMMAGE', 'INSECTE', 'JOURNAL', 'JUSTICE', 'LANGAGE', 'LECTURE', 'LEGENDE', 'LIBERTE', 'LOSANGE',
+  'LUMIERE', 'MACHINE', 'MAGASIN', 'MALHEUR', 'MANTEAU', 'MASSAGE', 'MATELAS', 'MEDECIN', 'MELODIE', 'MEMOIRE',
+  'MESSAGE', 'MIRACLE', 'MODERNE', 'MUSIQUE', 'MYSTERE', 'OREILLE', 'PASSAGE', 'PASSION', 'PATIENT', 'PAYSAGE',
+  'PEINTRE', 'PENDULE', 'PENSION', 'PLAFOND', 'PLAISIR', 'PLANETE', 'PLONGEE', 'POISSON', 'POMPIER', 'PORTAIL',
+  'POUVOIR', 'PRAIRIE', 'PREMIER', 'PRESENT', 'QUALITE', 'RECETTE', 'REPONSE', 'REUNION', 'ROULEAU', 'ROUTIER',
+  'ROYAUME', 'SAGESSE', 'SALAIRE', 'SANDALE', 'SAUVAGE', 'SCIENCE', 'SECONDE', 'SEMAINE', 'SERPENT', 'SILENCE',
+  'SOMMEIL', 'SOURIRE', 'SOUTIEN', 'SPECTRE', 'STATION', 'SUPPORT', 'SURFACE', 'SYMBOLE', 'SYSTEME', 'TABLEAU',
+  'TAMBOUR', 'TEMPETE', 'TERRAIN', 'TOITURE', 'TOMBEAU', 'TOURNOI', 'TRAVAIL', 'TROPHEE', 'UNIVERS', 'VERSANT',
+  'VIEILLE', 'VILLAGE', 'VITESSE', 'VOITURE',
+];
+
+const WORDS_8 = [
+  'AEROPORT', 'ANCIENNE', 'ARROSAGE', 'ASSIETTE', 'ATTENTAT', 'AUDITEUR', 'BAIGNADE', 'BANQUIER', 'BATIMENT', 'BOUSSOLE',
+  'BRACELET', 'CAMPAGNE', 'CANDIDAT', 'CAPITALE', 'CARROSSE', 'CEINTURE', 'CHAPELLE', 'CHEMINEE', 'COLLEGUE', 'COMEDIEN',
+  'COQUILLE', 'CORRIDOR', 'COURONNE', 'CREATURE', 'DENTISTE', 'DIALOGUE', 'DISCIPLE', 'DOCUMENT', 'ECONOMIE', 'ECRIVAIN',
+  'ELEPHANT', 'ENSEMBLE', 'EPICERIE', 'ESCALIER', 'EXERCICE', 'FAMILIER', 'FAUTEUIL', 'FIGURINE', 'FONCTION', 'GARANTIE',
+  'GLISSADE', 'GUERISON', 'HABITANT', 'HARMONIE', 'HERITAGE', 'HORLOGER', 'IMMEUBLE', 'INCENDIE', 'INSTINCT', 'JARDINET',
+  'JUGEMENT', 'LAITERIE', 'LIBRAIRE', 'MAGICIEN', 'MATERIEL', 'MOBILIER', 'MONTAGNE', 'MUSICIEN', 'NATATION', 'NOBLESSE',
+  'NOTATION', 'NOUVELLE', 'OFFICIEL', 'OMELETTE', 'PANORAMA', 'PANTALON', 'PAPILLON', 'PATIENCE', 'PERSONNE', 'PLONGEUR',
+  'POLITESSE', 'PORTIERE', 'POSITION', 'POSSIBLE', 'PRECIEUX', 'PRESENCE', 'PROBLEME', 'PROVINCE', 'PUISSANT', 'QUESTION',
+  'RAPIDITE', 'REALISME', 'REGIONAL', 'RELIGION', 'RETRAITE', 'RICHESSE', 'SENSIBLE', 'SORCIERE', 'SOUFFLET', 'SOUVENIR',
+  'STATIQUE', 'SURPRISE', 'TENDANCE', 'TERRASSE', 'TERRIBLE', 'TOBOGGAN', 'TOILETTE', 'TONNERRE', 'TOURISME', 'TRAGEDIE',
+  'TRAITEUR', 'TROTTOIR', 'VACANCES', 'VAISSEAU', 'VICTOIRE', 'VIOLENCE', 'VOYAGEUR',
+].filter((w) => w.length === 8);
+
+export const LOCAL_WORDS_BY_LENGTH = {
+  5: WORDS_5,
+  6: WORDS_6,
+  7: WORDS_7,
+  8: WORDS_8,
+};
+
+export const LOCAL_WORDS = [...WORDS_5, ...WORDS_6, ...WORDS_7, ...WORDS_8];
+
+const VALID_LETTERS = /^[A-ZÀÂÄÉÈÊËÏÎÔÖŒÜÇ]+$/;
+
+// Cache API par longueur - l'API est la source principale, la liste locale sert de secours
+const apiCacheByLength = { 5: [], 6: [], 7: [], 8: [] };
+const CACHE_SIZE_PER_LENGTH = 15;
+
+async function fetchWordOfLength(length) {
   try {
-    const response = await fetch('https://trouve-mot.fr/api/random', {
+    const response = await fetch(`https://trouve-mot.fr/api/size/${length}`, {
       signal: AbortSignal.timeout(3000),
     });
     if (!response.ok) throw new Error('API failed');
     const data = await response.json();
     const word = data[0]?.name?.toUpperCase();
-    if (word && word.length >= 5 && word.length <= 8 && /^[A-ZÀÂÄÉÈÊËÏÎÔÖŒÜÇ]+$/.test(word)) {
+    if (word && word.length === length && VALID_LETTERS.test(word)) {
       return word;
     }
   } catch (error) {
-    // Silencieux
+    // Silencieux, on retombera sur le fallback local
   }
   return null;
 }
 
-async function fillCache() {
-  if (apiCache.length > CACHE_SIZE / 2) return;
-  try {
-    const words = [];
-    for (let i = 0; i < 10; i++) {
-      const word = await fetchWordFromAPI();
-      if (word) words.push(word);
-    }
-    apiCache = [...new Set([...apiCache, ...words])].slice(0, CACHE_SIZE);
-  } catch (error) {
-    // Silencieux
-  }
+async function fillCacheForLength(length) {
+  if (apiCacheByLength[length].length >= CACHE_SIZE_PER_LENGTH) return;
+  const attempts = 5;
+  const results = await Promise.all(
+    Array.from({ length: attempts }, () => fetchWordOfLength(length))
+  );
+  const words = results.filter(Boolean);
+  apiCacheByLength[length] = [...new Set([...apiCacheByLength[length], ...words])].slice(0, CACHE_SIZE_PER_LENGTH);
 }
 
-export async function getRandomWord() {
-  if (apiCache.length > 0 && Math.random() < 0.8) {
-    const word = apiCache[Math.floor(Math.random() * apiCache.length)];
-    fillCache().catch(() => {});
+function getLocalWordOfLength(length) {
+  const list = LOCAL_WORDS_BY_LENGTH[length] || LOCAL_WORDS;
+  return list[Math.floor(Math.random() * list.length)];
+}
+
+// Renvoie un mot de la longueur demandée : API en priorité, secours local sinon
+export async function getWordByLength(length) {
+  fillCacheForLength(length).catch(() => {});
+
+  if (apiCacheByLength[length].length > 0) {
+    const cache = apiCacheByLength[length];
+    const word = cache[Math.floor(Math.random() * cache.length)];
+    apiCacheByLength[length] = cache.filter((w) => w !== word);
     return word;
   }
-  return LOCAL_WORDS[Math.floor(Math.random() * LOCAL_WORDS.length)];
+
+  const fetched = await fetchWordOfLength(length);
+  if (fetched) return fetched;
+
+  return getLocalWordOfLength(length);
 }
 
-export function getRandomWordSync() {
-  if (apiCache.length > 0 && Math.random() < 0.8) {
-    return apiCache[Math.floor(Math.random() * apiCache.length)];
+// Version synchrone immédiate (utilisée pour éviter un écran vide pendant l'appel API)
+export function getWordByLengthSync(length) {
+  const cache = apiCacheByLength[length];
+  if (cache && cache.length > 0) {
+    return cache[Math.floor(Math.random() * cache.length)];
   }
-  return LOCAL_WORDS[Math.floor(Math.random() * LOCAL_WORDS.length)];
+  return getLocalWordOfLength(length);
 }
 
 if (typeof window !== 'undefined') {
-  fillCache().catch(() => {});
+  [5, 6, 7, 8].forEach((length) => fillCacheForLength(length).catch(() => {}));
 }
