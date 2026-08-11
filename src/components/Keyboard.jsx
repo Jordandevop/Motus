@@ -16,8 +16,10 @@ export function Keyboard({ onKeyPress, letterStates }) {
         <div key={idx} className="keyboard-row">
           {idx === 2 && (
             <button
-              className="key key-wide absent"
+              className="key key-wide key-delete"
               onClick={() => onKeyPress('backspace')}
+              title="Effacer (Backspace)"
+              aria-label="Effacer"
             >
               ⌫ Effacer
             </button>
@@ -27,16 +29,20 @@ export function Keyboard({ onKeyPress, letterStates }) {
               key={letter}
               className={`key ${getKeyClass(letter)}`}
               onClick={() => onKeyPress(letter.toLowerCase())}
+              title={letter}
+              aria-label={letter}
             >
               {letter}
             </button>
           ))}
           {idx === 2 && (
             <button
-              className="key key-wide"
+              className="key key-wide key-validate"
               onClick={() => onKeyPress('enter')}
+              title="Valider (Entrée)"
+              aria-label="Valider"
             >
-              ↵ Valider
+              ✓ Valider
             </button>
           )}
         </div>

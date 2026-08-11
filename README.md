@@ -106,10 +106,8 @@ src/
 - [ ] Thème sombre/clair
 - [ ] Partage de résultats
 
-## Licence
+## Auteur
 
-MIT
-
----
+**Jordan** - jordan.valente@hotmail.fr
 
 **Amusez-vous bien !** 🎉

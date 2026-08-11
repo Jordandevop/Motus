@@ -1,10 +1,11 @@
-export function GameBoard({ word, guesses, currentGuess }) {
+export function GameBoard({ word, guesses, currentGuess, wellPlacedLetters = {} }) {
   const displayWord = word.slice(0, 1) + '-'.repeat(word.length - 1);
 
   const getLetterClass = (letter, index, guessIndex) => {
     if (!letter || letter === '-') return '';
-    if (word[index] === letter) return 'correct';
-    if (word.includes(letter)) return 'present';
+    const upper = letter.toUpperCase();
+    if (word[index] === upper) return 'correct';
+    if (word.includes(upper)) return 'present';
     return 'absent';
   };
 
@@ -32,11 +33,25 @@ export function GameBoard({ word, guesses, currentGuess }) {
         <div className="row-container">
           <div className="row-label">Tentative {guesses.length + 1}</div>
           <div className="attempts-grid">
-            {Array.from({ length: word.length }).map((_, idx) => (
-              <div key={idx} className="letter-box">
-                {idx === 0 ? word[0] : currentGuess[idx] || '-'}
-              </div>
-            ))}
+            {Array.from({ length: word.length }).map((_, idx) => {
+              let letter = '-';
+              let className = '';
+
+              if (idx === 0) {
+                letter = word[0];
+              } else if (currentGuess[idx - 1]) {
+                letter = currentGuess[idx - 1];
+              } else if (wellPlacedLetters[idx]) {
+                letter = wellPlacedLetters[idx];
+                className = 'correct locked';
+              }
+
+              return (
+                <div key={idx} className={`letter-box ${className}`}>
+                  {letter}
+                </div>
+              );
+            })}
           </div>
         </div>
       )}

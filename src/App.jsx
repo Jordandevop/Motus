@@ -4,7 +4,7 @@ import { Stats } from './components/Stats';
 import { GameBoard } from './components/GameBoard';
 import { Keyboard } from './components/Keyboard';
 import { Modal } from './components/Modal';
-import { getRandomWord } from './data/words';
+import { getRandomWord, getRandomWordSync, LOCAL_WORDS } from './data/words';
 
 export default function App() {
   const [word, setWord] = useState('');
@@ -17,21 +17,49 @@ export default function App() {
   const [gameWon, setGameWon] = useState(false);
   const [letterStates, setLetterStates] = useState({});
   const [message, setMessage] = useState('');
+  const [showWelcome, setShowWelcome] = useState(true);
+  const [wellPlacedLetters, setWellPlacedLetters] = useState({});
+  const [isValidating, setIsValidating] = useState(false);
+  const [selectedLetterCount, setSelectedLetterCount] = useState(null);
+  const [gameStarted, setGameStarted] = useState(false);
+  const [showLetterSelection, setShowLetterSelection] = useState(false);
 
-  // Initialize game
+  // Load stats from localStorage on mount
   useEffect(() => {
-    initializeGame();
+    // Stats are already loaded via useState initialization
   }, []);
 
-  const initializeGame = () => {
-    const newWord = getRandomWord().toUpperCase();
+  const getWordWithLength = (length) => {
+    // Filtre les mots selon le nombre de lettres demandé
+    const filteredWords = LOCAL_WORDS.filter(word => word.length === length);
+    if (filteredWords.length > 0) {
+      return filteredWords[Math.floor(Math.random() * filteredWords.length)];
+    }
+    return getRandomWordSync(); // Fallback
+  };
+
+  const initializeGame = async () => {
+    // Utiliser un mot synchrone immédiatement pour pas de délai
+    let newWord = selectedLetterCount ? getWordWithLength(selectedLetterCount) : getRandomWordSync();
     setWord(newWord);
     setGuesses([]);
     setCurrentGuess('');
     setGameOver(false);
     setGameWon(false);
     setLetterStates({});
+    setWellPlacedLetters({});
     setMessage('');
+    setGameStarted(true);
+
+    // Essayer de charger un mot depuis l'API en arrière-plan
+    try {
+      const apiWord = await getRandomWord();
+      if (apiWord && apiWord !== newWord) {
+        setWord(apiWord);
+      }
+    } catch (error) {
+      console.debug('Fallback to local word');
+    }
   };
 
   const updateLetterStates = (guess, word) => {
@@ -54,16 +82,39 @@ export default function App() {
   };
 
   const validateGuess = () => {
-    if (currentGuess.length !== word.length) {
-      setMessage('Le mot doit contenir ' + word.length + ' lettres');
-      setTimeout(() => setMessage(''), 2000);
+    if (isValidating || gameOver) return;
+
+    if (currentGuess.length !== word.length - 1) {
+      setMessage('❌ Complétez le mot!');
+      setTimeout(() => setMessage(''), 1500);
+
+      // Vibration sur mobile
+      if (navigator.vibrate) {
+        navigator.vibrate(100);
+      }
       return;
     }
 
-    const newGuess = word[0] + currentGuess.slice(1);
+    setIsValidating(true);
+
+    const newGuess = (word[0] + currentGuess).toUpperCase();
     const newGuesses = [...guesses, newGuess];
     setGuesses(newGuesses);
     updateLetterStates(newGuess, word);
+
+    // Mettre à jour les lettres bien placées
+    const newWellPlaced = { ...wellPlacedLetters };
+    newGuess.split('').forEach((letter, idx) => {
+      if (word[idx] === letter) {
+        newWellPlaced[idx] = letter;
+      }
+    });
+    setWellPlacedLetters(newWellPlaced);
+
+    // Vibration de succès
+    if (navigator.vibrate && Object.keys(newWellPlaced).length > Object.keys(wellPlacedLetters).length) {
+      navigator.vibrate([100, 50, 100]);
+    }
 
     // Check if won
     if (newGuess === word) {
@@ -75,6 +126,11 @@ export default function App() {
       setTotalAttempts(newTotal);
       localStorage.setItem('wins', newWins);
       localStorage.setItem('totalAttempts', newTotal);
+
+      // Vibration de victoire
+      if (navigator.vibrate) {
+        navigator.vibrate([200, 100, 200, 100, 200]);
+      }
       return;
     }
 
@@ -84,10 +140,16 @@ export default function App() {
       const newLosses = losses + 1;
       setLosses(newLosses);
       localStorage.setItem('losses', newLosses);
+
+      // Vibration de défaite
+      if (navigator.vibrate) {
+        navigator.vibrate(500);
+      }
       return;
     }
 
     setCurrentGuess('');
+    setTimeout(() => setIsValidating(false), 500);
   };
 
   const handleKeyPress = (key) => {
@@ -99,7 +161,9 @@ export default function App() {
     }
 
     if (key === 'backspace') {
-      setCurrentGuess(prev => prev.slice(0, -1));
+      if (currentGuess.length > 0) {
+        setCurrentGuess(prev => prev.slice(0, -1));
+      }
       return;
     }
 
@@ -119,7 +183,7 @@ export default function App() {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [currentGuess, gameOver, word]);
+  }, [currentGuess, gameOver, word, wellPlacedLetters]);
 
   const average = totalAttempts > 0 ? totalAttempts / (wins + losses) : 0;
 
@@ -128,14 +192,21 @@ export default function App() {
       <Header />
       <Stats wins={wins} losses={losses} average={average} />
 
-      {word && (
+
+      {word && gameStarted && (
         <>
-          <GameBoard word={word} guesses={guesses} currentGuess={currentGuess} />
+          <GameBoard word={word} guesses={guesses} currentGuess={currentGuess} wellPlacedLetters={wellPlacedLetters} />
           <Keyboard onKeyPress={handleKeyPress} letterStates={letterStates} />
 
           <div className="button-group">
-            <button className="btn btn-primary" onClick={initializeGame}>
-              Nouveau jeu
+            <button className="btn btn-primary" onClick={() => {
+              setGameStarted(false);
+              setSelectedLetterCount(null);
+              setWord('');
+              setShowWelcome(true);
+              setShowLetterSelection(false);
+            }}>
+              Nouvelle partie
             </button>
             <button
               className="btn btn-secondary"
@@ -150,6 +221,48 @@ export default function App() {
             </button>
           </div>
         </>
+      )}
+
+      {showWelcome && !showLetterSelection && (
+        <Modal
+          isActive={true}
+          title="🎮 Bienvenue dans MOTUS"
+          message="Trouvez le mot caché en 6 tentatives ! La première lettre est toujours révélée."
+          showRules={true}
+          onClose={() => {
+            setShowWelcome(false);
+            setShowLetterSelection(true);
+          }}
+          buttonText="Commencer"
+        />
+      )}
+
+      {showLetterSelection && !word && (
+        <Modal
+          isActive={true}
+          title="📊 Choisir le nombre de lettres"
+          message="Sélectionne la difficulté"
+          onClose={() => {
+            if (selectedLetterCount) {
+              initializeGame();
+              setGameStarted(true);
+            }
+          }}
+          buttonText={selectedLetterCount ? "Commencer" : "Sélectionne d'abord"}
+          custom={
+            <div className="letter-selection">
+              {[5, 6, 7, 8].map((num) => (
+                <button
+                  key={num}
+                  className={`letter-btn ${selectedLetterCount === num ? 'selected' : ''}`}
+                  onClick={() => setSelectedLetterCount(num)}
+                >
+                  {num} lettres
+                </button>
+              ))}
+            </div>
+          }
+        />
       )}
 
       <Modal
@@ -170,17 +283,7 @@ export default function App() {
       />
 
       {message && (
-        <div style={{
-          position: 'fixed',
-          top: '20px',
-          left: '50%',
-          transform: 'translateX(-50%)',
-          background: 'rgba(0,0,0,0.8)',
-          color: 'white',
-          padding: '15px 30px',
-          borderRadius: '10px',
-          zIndex: 2000
-        }}>
+        <div className="message-notification">
           {message}
         </div>
       )}
