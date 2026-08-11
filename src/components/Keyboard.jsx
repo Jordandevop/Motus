@@ -14,16 +14,6 @@ export function Keyboard({ onKeyPress, letterStates }) {
     <div className="keyboard">
       {rows.map((row, idx) => (
         <div key={idx} className="keyboard-row">
-          {idx === 2 && (
-            <button
-              className="key key-wide key-delete"
-              onClick={() => onKeyPress('backspace')}
-              title="Effacer (Backspace)"
-              aria-label="Effacer"
-            >
-              ⌫ Effacer
-            </button>
-          )}
           {row.map((letter) => (
             <button
               key={letter}
@@ -35,18 +25,27 @@ export function Keyboard({ onKeyPress, letterStates }) {
               {letter}
             </button>
           ))}
-          {idx === 2 && (
-            <button
-              className="key key-wide key-validate"
-              onClick={() => onKeyPress('enter')}
-              title="Valider (Entrée)"
-              aria-label="Valider"
-            >
-              ✓ Valider
-            </button>
-          )}
         </div>
       ))}
+
+      <div className="keyboard-action-row">
+        <button
+          className="key-action key-action-delete"
+          onClick={() => onKeyPress('backspace')}
+          title="Effacer (Backspace)"
+          aria-label="Effacer"
+        >
+          ⌫ Effacer
+        </button>
+        <button
+          className="key-action key-action-validate"
+          onClick={() => onKeyPress('enter')}
+          title="Valider (Entrée)"
+          aria-label="Valider"
+        >
+          ✓ Valider
+        </button>
+      </div>
     </div>
   );
 }
