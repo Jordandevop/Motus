@@ -1,10 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Header } from './components/Header';
 import { Stats } from './components/Stats';
 import { GameBoard } from './components/GameBoard';
 import { Keyboard } from './components/Keyboard';
 import { Modal } from './components/Modal';
 import { getWordByLength, getWordByLengthSync } from './data/words';
+import { normalizeLetter } from './utils/normalize';
 
 export default function App() {
   const [word, setWord] = useState('');
@@ -24,15 +25,17 @@ export default function App() {
   const [gameStarted, setGameStarted] = useState(false);
   const [showLetterSelection, setShowLetterSelection] = useState(false);
 
-  // Load stats from localStorage on mount
-  useEffect(() => {
-    // Stats are already loaded via useState initialization
-  }, []);
+  const isValidatingRef = useRef(false);
+  const guessesRef = useRef([]);
+  const gameIdRef = useRef(0);
 
   const initializeGame = async () => {
     const length = selectedLetterCount || 5;
+    const gameId = ++gameIdRef.current;
 
-    // Mot synchrone immédiat pour ne pas laisser un écran vide pendant l'appel API
+    isValidatingRef.current = false;
+    guessesRef.current = [];
+
     setWord(getWordByLengthSync(length));
     setGuesses([]);
     setCurrentGuess('');
@@ -43,10 +46,9 @@ export default function App() {
     setMessage('');
     setGameStarted(true);
 
-    // Charge un mot de la bonne longueur depuis l'API en arrière-plan
     try {
       const apiWord = await getWordByLength(length);
-      if (apiWord) {
+      if (apiWord && gameIdRef.current === gameId && guessesRef.current.length === 0) {
         setWord(apiWord);
       }
     } catch (error) {
@@ -56,17 +58,18 @@ export default function App() {
 
   const updateLetterStates = (guess, word) => {
     const newStates = { ...letterStates };
+    const normalizedWord = normalizeLetter(word);
 
     guess.split('').forEach((letter, idx) => {
       if (letter === '-') return;
 
-      const upper = letter.toUpperCase();
-      if (word[idx] === upper) {
-        newStates[upper] = 'correct';
-      } else if (word.includes(upper) && newStates[upper] !== 'correct') {
-        newStates[upper] = 'present';
+      const key = normalizeLetter(letter);
+      if (normalizedWord[idx] === key) {
+        newStates[key] = 'correct';
+      } else if (normalizedWord.includes(key) && newStates[key] !== 'correct') {
+        newStates[key] = 'present';
       } else {
-        newStates[upper] = 'absent';
+        newStates[key] = 'absent';
       }
     });
 
@@ -74,42 +77,42 @@ export default function App() {
   };
 
   const validateGuess = () => {
-    if (isValidating || gameOver) return;
+    if (isValidatingRef.current || gameOver || guessesRef.current.length >= 6) return;
 
     if (currentGuess.length !== word.length - 1) {
       setMessage('❌ Complétez le mot!');
       setTimeout(() => setMessage(''), 1500);
 
-      // Vibration sur mobile
       if (navigator.vibrate) {
         navigator.vibrate(100);
       }
       return;
     }
 
+    isValidatingRef.current = true;
     setIsValidating(true);
 
     const newGuess = (word[0] + currentGuess).toUpperCase();
-    const newGuesses = [...guesses, newGuess];
+    const newGuesses = [...guessesRef.current, newGuess];
+    guessesRef.current = newGuesses;
     setGuesses(newGuesses);
     updateLetterStates(newGuess, word);
 
-    // Mettre à jour les lettres bien placées
+    const normalizedWord = normalizeLetter(word);
+    const normalizedGuess = normalizeLetter(newGuess);
     const newWellPlaced = { ...wellPlacedLetters };
     newGuess.split('').forEach((letter, idx) => {
-      if (word[idx] === letter) {
+      if (normalizedWord[idx] === normalizedGuess[idx]) {
         newWellPlaced[idx] = letter;
       }
     });
     setWellPlacedLetters(newWellPlaced);
 
-    // Vibration de succès
     if (navigator.vibrate && Object.keys(newWellPlaced).length > Object.keys(wellPlacedLetters).length) {
       navigator.vibrate([100, 50, 100]);
     }
 
-    // Check if won
-    if (newGuess === word) {
+    if (normalizedGuess === normalizedWord) {
       setGameWon(true);
       setGameOver(true);
       const newWins = wins + 1;
@@ -119,21 +122,18 @@ export default function App() {
       localStorage.setItem('wins', newWins);
       localStorage.setItem('totalAttempts', newTotal);
 
-      // Vibration de victoire
       if (navigator.vibrate) {
         navigator.vibrate([200, 100, 200, 100, 200]);
       }
       return;
     }
 
-    // Check if lost
-    if (newGuesses.length === 6) {
+    if (newGuesses.length >= 6) {
       setGameOver(true);
       const newLosses = losses + 1;
       setLosses(newLosses);
       localStorage.setItem('losses', newLosses);
 
-      // Vibration de défaite
       if (navigator.vibrate) {
         navigator.vibrate(500);
       }
@@ -141,7 +141,10 @@ export default function App() {
     }
 
     setCurrentGuess('');
-    setTimeout(() => setIsValidating(false), 500);
+    setTimeout(() => {
+      isValidatingRef.current = false;
+      setIsValidating(false);
+    }, 500);
   };
 
   const handleKeyPress = (key) => {
@@ -166,7 +169,6 @@ export default function App() {
     }
   };
 
-  // Physical keyboard support
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (!word) return;

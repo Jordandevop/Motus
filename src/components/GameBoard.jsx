@@ -1,11 +1,14 @@
+import { normalizeLetter } from '../utils/normalize';
+
 export function GameBoard({ word, guesses, currentGuess, wellPlacedLetters = {} }) {
   const displayWord = word.slice(0, 1) + '-'.repeat(word.length - 1);
+  const normalizedWord = normalizeLetter(word);
 
   const getLetterClass = (letter, index, guessIndex) => {
     if (!letter || letter === '-') return '';
-    const upper = letter.toUpperCase();
-    if (word[index] === upper) return 'correct';
-    if (word.includes(upper)) return 'present';
+    const upper = normalizeLetter(letter);
+    if (normalizedWord[index] === upper) return 'correct';
+    if (normalizedWord.includes(upper)) return 'present';
     return 'absent';
   };
 

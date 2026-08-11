@@ -1,5 +1,3 @@
-// Listes de vrais mots français valides, groupés par longueur exacte
-
 const WORDS_5 = [
   'ABORD', 'ACIDE', 'ACIER', 'ACTIF', 'ADIEU', 'AGILE', 'AIGLE', 'AMOUR', 'ARBRE', 'ARMEE',
   'BATON', 'BLANC', 'CADRE', 'CHAMP', 'CHIEN', 'CORPS', 'DANSE', 'DOUTE', 'ECOLE', 'FLEUR',
@@ -64,7 +62,6 @@ export const LOCAL_WORDS = [...WORDS_5, ...WORDS_6, ...WORDS_7, ...WORDS_8];
 
 const VALID_LETTERS = /^[A-ZÀÂÄÉÈÊËÏÎÔÖŒÜÇ]+$/;
 
-// Cache API par longueur - l'API est la source principale, la liste locale sert de secours
 const apiCacheByLength = { 5: [], 6: [], 7: [], 8: [] };
 const CACHE_SIZE_PER_LENGTH = 15;
 
@@ -79,9 +76,7 @@ async function fetchWordOfLength(length) {
     if (word && word.length === length && VALID_LETTERS.test(word)) {
       return word;
     }
-  } catch (error) {
-    // Silencieux, on retombera sur le fallback local
-  }
+  } catch (error) {}
   return null;
 }
 
@@ -100,7 +95,6 @@ function getLocalWordOfLength(length) {
   return list[Math.floor(Math.random() * list.length)];
 }
 
-// Renvoie un mot de la longueur demandée : API en priorité, secours local sinon
 export async function getWordByLength(length) {
   fillCacheForLength(length).catch(() => {});
 
@@ -117,7 +111,6 @@ export async function getWordByLength(length) {
   return getLocalWordOfLength(length);
 }
 
-// Version synchrone immédiate (utilisée pour éviter un écran vide pendant l'appel API)
 export function getWordByLengthSync(length) {
   const cache = apiCacheByLength[length];
   if (cache && cache.length > 0) {
